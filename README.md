@@ -3,5 +3,10 @@
 
 set PATH in crontab env according to below:
 ```
-PATH=$PATH:$HOME/minio-binaries/
+PATH=/usr/local/sbin:/usr/local/bin:/sbin:/bin:/usr/sbin:/usr/bin:$HOME/minio-binaries/
+```
+
+- example crontab task:
+```
+5 4 * * * /root/backup_bot.sh
 ```
