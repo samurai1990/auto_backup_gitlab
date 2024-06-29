@@ -26,11 +26,11 @@ if [ ! -d "$LOG_DIR" ]; then
   mkdir -p "$LOG_DIR"
 fi
 
-exec 3>&1 1>"$LOGFILE" 2>&1
+exec 3>&1 1>>"$LOGFILE" 2>&1
 
 
 log() {
-  printf "[%s] %s\n" "$(date '+%Y-%m-%d-%H-%M-%S')" "$*" >&3
+  echo "[$(date '+%Y-%m-%d-%H-%M-%S')]" "$*"
 }
 
 log "Starting script execution" 
@@ -52,8 +52,7 @@ rm $GITLAB_BACKUP_NAME
 
 # Initialize the MinIO client
 # mc config host add $NAME $MINIO_ENDPOINT $MINIO_ACCESS_KEY $MINIO_SECRET_KEY
-
-#mc alias list
+# mc alias list
 
 # Upload the file to MinIO
 mc cp $BOT_BACKUP_NAME $MINIO_BUCKET && log "upload $(basename $BOT_BACKUP_NAME) to minio" || exit 1
