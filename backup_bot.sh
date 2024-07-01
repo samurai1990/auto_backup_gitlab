@@ -5,7 +5,7 @@ LOGROTATE_CONF="/etc/logrotate.d/backup-bot"
 LOGFILE="/var/log/backup-bot/bot.log"
 LOG_DIR="/var/log/backup-bot"
 GITLAB_BACKUP_DIR="/var/opt/gitlab/backups"
-MINIO_BUCKET="samurai/gitlab-backup"
+MINIO_BUCKET="$NAME/gitlab-backup"
 CURRENT_TIME=$(date '+%Y-%m-%d-%H-%M-%S')
 GITLAB_BACKUP_NAME="$GITLAB_BACKUP_DIR/$CURRENT_TIME"_gitlab_backup.tar
 BOT_BACKUP_NAME="$GITLAB_BACKUP_DIR/$CURRENT_TIME"-gitlab.tar
@@ -22,9 +22,15 @@ $LOG_DIR/*.log {
 EOF
 )
 
+if [ ! -e "$LOGROTATE_CONF" ]; then
+  echo "$LOGROTATE_CONF_CONTENT" > $LOGROTATE_CONF 
+fi
+
+
 if [ ! -d "$LOG_DIR" ]; then
   mkdir -p "$LOG_DIR"
 fi
+
 
 exec 3>&1 1>>"$LOGFILE" 2>&1
 
@@ -35,7 +41,6 @@ log() {
 
 log "Starting script execution" 
 
-echo "$LOGROTATE_CONF_CONTENT" > $LOGROTATE_CONF 
 
 NUM_FILES=$(ls -1 "$GITLAB_BACKUP_DIR"/* | wc -l)
 if [ "$NUM_FILES" -ne 0 ]; then
@@ -55,6 +60,6 @@ rm $GITLAB_BACKUP_NAME
 # mc alias list
 
 # Upload the file to MinIO
-mc cp $BOT_BACKUP_NAME $MINIO_BUCKET && log "upload $(basename $BOT_BACKUP_NAME) to minio" || exit 1
+mc cp --insecure $BOT_BACKUP_NAME $MINIO_BUCKET && log "upload $(basename $BOT_BACKUP_NAME) to minio" || exit 1
 
 log "finish task."
