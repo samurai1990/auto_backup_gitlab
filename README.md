@@ -3,7 +3,7 @@
 
 set PATH in crontab env according to below:
 ```
-PATH=/usr/local/sbin:/usr/local/bin:/sbin:/bin:/usr/sbin:/usr/bin:$HOME/minio-binaries/
+PATH=/usr/local/sbin:/usr/local/bin:/sbin:/bin:/usr/sbin:/usr/bin:$HOME/minio-binaries
 ```
 
 - example crontab task:
